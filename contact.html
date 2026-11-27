@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact & Location — Goldfish House</title>
+  <meta name="description" content="Book a private visit to Goldfish House kindergarten. Find our address, opening hours and contact details.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span>Goldfish House</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#approach">Our approach</a></li>
+        <li><a href="index.html#day">A day with us</a></li>
+        <li><a class="btn btn-primary" href="contact.html" aria-current="page">Book a visit</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Contact &amp; location</span>
+        <h1>We'd love to meet you.</h1>
+        <p>Book a private visit, ask about available places, or simply say hello. We'll get back to you within one working day.</p>
+      </div>
+    </section>
+
+    <section style="padding-top:24px">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <ul class="info-list">
+              <li>
+                <div class="icon" aria-hidden="true">📍</div>
+                <div><strong>Address</strong><span>[Street address]<br>[City, postcode]</span></div>
+              </li>
+              <li>
+                <div class="icon" aria-hidden="true">📞</div>
+                <div><strong>Phone</strong><a href="tel:+000000000">[Phone number]</a></div>
+              </li>
+              <li>
+                <div class="icon" aria-hidden="true">✉️</div>
+                <div><strong>Email</strong><a href="mailto:hello@goldfish.house">hello@goldfish.house</a></div>
+              </li>
+            </ul>
+
+            <div class="card">
+              <h3>Opening hours</h3>
+              <table class="hours">
+                <tr><td>Monday – Friday</td><td>[08:00 – 17:00]</td></tr>
+                <tr><td>Saturday</td><td>Closed</td></tr>
+                <tr><td>Sunday</td><td>Closed</td></tr>
+              </table>
+            </div>
+          </div>
+
+          <form class="card" id="contact-form" novalidate>
+            <h3 style="margin:0">Book a private visit</h3>
+            <div class="field-row">
+              <label>Parent's name
+                <input name="parent" required autocomplete="name">
+              </label>
+              <label>Phone
+                <input name="phone" type="tel" autocomplete="tel">
+              </label>
+            </div>
+            <label>Email
+              <input name="email" type="email" required autocomplete="email">
+            </label>
+            <div class="field-row">
+              <label>Child's name
+                <input name="child">
+              </label>
+              <label>Child's age
+                <select name="age">
+                  <option value="">Select age</option>
+                  <option>1–2 years</option>
+                  <option>2–3 years</option>
+                  <option>3–4 years</option>
+                  <option>4–5 years</option>
+                  <option>5–6 years</option>
+                </select>
+              </label>
+            </div>
+            <label>Message
+              <textarea name="message" placeholder="Preferred visit day and time, questions, or anything you'd like us to know."></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit" style="justify-self:start">Send request</button>
+            <p class="form-note" id="form-note">Sending opens your email app with your message ready to send.</p>
+          </form>
+        </div>
+
+        <div class="map" id="map">
+          <div>
+            <strong style="color:var(--ink)">Map coming soon</strong><br>
+            Once the address is confirmed, a Google Map will appear here.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span>Goldfish House</span></a>
+          <p style="margin-top:12px;max-width:34ch">An exclusive kindergarten where children are cared for, inspired and loved.</p>
+        </div>
+        <div>
+          <strong style="color:#fff">Visit us</strong>
+          <p>[Street address]<br>[City, postcode]</p>
+        </div>
+        <div>
+          <strong style="color:#fff">Get in touch</strong>
+          <p><a href="tel:+000000000">[Phone number]</a><br><a href="mailto:hello@goldfish.house">hello@goldfish.house</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">© <span id="year">2026</span> Goldfish House. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // No server needed: the form composes an email to the kindergarten.
+    const TO = 'hello@goldfish.house';
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      if (!d.parent || !d.email) {
+        document.getElementById('form-note').textContent = 'Please add your name and email so we can reply.';
+        return;
+      }
+      const body = [
+        `Parent: ${d.parent}`,
+        `Email: ${d.email}`,
+        `Phone: ${d.phone || '-'}`,
+        `Child: ${d.child || '-'} (${d.age || 'age not given'})`,
+        '',
+        d.message || ''
+      ].join('\n');
+      const subject = `Visit request — ${d.parent}`;
+      window.location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</body>
+</html>
